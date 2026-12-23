@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KABOINK! Le jeu de montage à plusieurs</title>
+<meta name="description" content="Chacun choisit une vidéo YouTube pour un autre joueur, qui a quelques minutes pour refaire le son et le montage. En ligne, jusqu’à 8, sur Windows et Linux.">
+<meta property="og:title" content="KABOINK! Le jeu de montage à plusieurs">
+<meta property="og:description" content="Chacun choisit une vidéo YouTube pour un autre joueur, qui a quelques minutes pour refaire le son et le montage. En ligne, jusqu’à 8, sur Windows et Linux.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://nalabridge.github.io/kaboink/media/partage.jpg">
+<meta name="theme-color" content="#5D41DA">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="media/icone.png">
+<link rel="preload" href="polices/LilitaOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav"><div class="large">
+  <a class="marque" href="index.html"><img src="media/icone.png" alt="" width="42" height="42">Kaboink!</a>
+  <nav class="liens" aria-label="Pages"><a href="index.html#jeu">Le jeu</a><a href="nouveautes.html">Nouveautés</a><a href="aide.html">Aide</a></nav>
+  <a class="bouton jaune" href="index.html#exemple">Voir un exemple</a>
+</div></header>
+<main>
+<section class="bande violet hero">
+  <div class="large">
+    <div>
+      <div class="logo" role="img" aria-label="Kaboink!"><span style="color:#FFD93D;transform:rotate(-4deg)">K</span><span style="color:#5FE3E0;transform:rotate(7deg)">A</span><span style="color:#FF5E8A;transform:rotate(-10deg)">B</span><span style="color:#A67BFF;transform:rotate(4deg)">O</span><span style="color:#FF8FE0;transform:rotate(-7deg)">I</span><span style="color:#3DDC97;transform:rotate(10deg)">N</span><span style="color:#FF9A3D;transform:rotate(-4deg)">K</span><span style="color:#4BB8FA;transform:rotate(7deg)">!</span></div>
+      <h1>Choisis une vidéo. Quelqu’un d’autre la refait.</h1>
+      <p>Un jeu en ligne jusqu’à 8 joueurs. Chacun reçoit une vidéo YouTube choisie par un autre, et quelques minutes pour refaire le son et le montage. À la fin, tout le monde regarde et vote.</p>
+      <div class="actions"><a class="bouton jaune gros" href="#exemple">Voir un exemple</a></div>
+      <small>Bientôt sur Windows et Linux, en français</small>
+    </div>
+    <div class="ecran"><video id="partie" src="media/partie.mp4" poster="media/partie.jpg" width="1280" height="720" autoplay muted loop playsinline aria-label="Une partie de Kaboink : le salon, le montage, la projection et le podium"></video></div>
+  </div>
+  <div class="persos" aria-hidden="true"><i style="background-position-x:57.1429%;animation-delay:-0.00s"></i><i style="background-position-x:14.2857%;animation-delay:-0.17s"></i><i style="background-position-x:0.0000%;animation-delay:-0.34s"></i><i style="background-position-x:42.8571%;animation-delay:-0.51s"></i><i style="background-position-x:100.0000%;animation-delay:-0.68s"></i><i style="background-position-x:71.4286%;animation-delay:-0.85s"></i><i style="background-position-x:28.5714%;animation-delay:-1.02s"></i><i style="background-position-x:85.7143%;animation-delay:-1.19s"></i></div>
+</section>
+
+<section class="bande jaune-fond" id="exemple">
+  <div class="large demo">
+    <div class="lecteur ecran">
+      <video id="slop" src="media/refait.mp4" poster="media/refait.jpg" width="960" height="540" preload="metadata" playsinline></video>
+      <video id="og" src="media/original.mp4" width="960" height="540" preload="metadata" playsinline hidden></video>
+      <button class="bouton jouer" type="button" aria-label="Lecture"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M7 4v24l20-12z"/></svg></button>
+    </div>
+    <div class="texte">
+      <h2>La même vidéo, avant et après</h2>
+      <p>Mets le son et passe de l’une à l’autre. Dans le jeu, l’OG passe toujours en premier, puis le slop.</p>
+      <div class="choix" role="group" aria-label="Version à regarder"><button type="button" data-v="og" aria-pressed="false">L’OG</button><button type="button" data-v="slop" aria-pressed="true">Le slop</button></div>
+    </div>
+    <div class="piste"><div class="blocs" aria-hidden="true"></div><div class="tete"></div><input id="temps" type="range" min="0" max="15" step="0.05" value="0" aria-label="Position dans la vidéo"></div>
+  </div>
+</section>
+
+<section class="bande" id="jeu">
+  <div class="large">
+    <h2>Le déroulement d’une partie</h2>
+    <ol class="etapes">
+      <li><b>45 s</b><h3>Choisir</h3><p>Tu cherches sur YouTube et tu gardes un passage de 10 à 30 secondes. Il part chez un autre joueur.</p></li>
+      <li><b>3 min</b><h3>Monter</h3><p>Tu reçois une vidéo sans le son. L’hôte règle le temps, de 1 à 8 minutes.</p></li>
+      <li><b>2 fois</b><h3>Regarder</h3><p>Chaque vidéo passe d’abord en version originale, puis dans sa nouvelle version.</p></li>
+      <li><b>1 vote</b><h3>Noter</h3><p>Tout le monde note, sauf l’auteur. Après le podium, chaque vidéo s’enregistre en MP4.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="bande encre" id="editeur">
+  <div class="large">
+    <h2>Un vrai éditeur, dans le jeu</h2>
+    <div class="outils">
+      <div role="tablist" aria-label="Outils de l’éditeur" aria-orientation="vertical"><button type="button" role="tab" id="o-editeur" aria-controls="vue-zone" aria-selected="true" tabindex="0" data-vue="editeur" data-alt="L’éditeur ouvert sur les sons, avec la timeline remplie de bruitages."><strong>Son</strong><span>Un pack de bruitages, Myinstants, tes fichiers, ou ta voix au micro.</span></button><button type="button" role="tab" id="o-dessin" aria-controls="vue-zone" aria-selected="false" tabindex="-1" data-vue="dessin" data-alt="L’éditeur en mode dessin, avec une flèche rouge tracée sur la vidéo."><strong>Dessin, texte et GIF</strong><span>Pose-les sur l’image, règle quand ils apparaissent et disparaissent.</span></button><button type="button" role="tab" id="o-vitesse" aria-controls="vue-zone" aria-selected="false" tabindex="-1" data-vue="vitesse" data-alt="L’éditeur ouvert sur la vitesse, avec une courbe sur un morceau de la vidéo."><strong>Vitesse</strong><span>De x0,1 à x10, avec des courbes. Lecture à l’envers, image et son.</span></button><button type="button" role="tab" id="o-filtre" aria-controls="vue-zone" aria-selected="false" tabindex="-1" data-vue="filtre" data-alt="L’éditeur ouvert sur les filtres, avec un vieux film appliqué à la vidéo."><strong>Image</strong><span>Zoom, recadrage, couleurs, dix filtres et effets sur les visages.</span></button></div>
+      <div class="ecran" role="tabpanel" id="vue-zone" aria-labelledby="o-editeur"><img id="vue" src="media/editeur.webp" width="1600" height="900" alt="L’éditeur ouvert sur les sons, avec la timeline remplie de bruitages." loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="bande violet" id="telecharger">
+  <div class="large">
+    <h2>Bientôt en téléchargement</h2>
+    <div class="telecharger">
+      <div class="carte"><h3>Windows</h3><p>Windows 10 ou 11, 64 bits. Un dossier à dézipper, sans installation.</p><span class="etat">Bientôt</span></div>
+      <div class="carte"><h3>Linux</h3><p>x86_64. Un seul fichier AppImage à lancer.</p><span class="etat">Bientôt</span></div>
+    </div>
+    <p class="note">Windows et Linux jouent ensemble dans le même salon.</p>
+  </div>
+</section>
+</main>
+<footer><div class="large">
+  <p>© 2026 Kaboink. Version bêta 0.5.<br>Vidéo d’exemple : Big Buck Bunny, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, remontée dans le jeu.</p>
+  <nav aria-label="Bas de page"><a href="nouveautes.html">Nouveautés</a><a href="aide.html">Aide</a><a href="aide.html#credits">Crédits</a></nav>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>
