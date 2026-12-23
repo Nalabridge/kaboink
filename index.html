@@ -81,7 +81,15 @@
       <div class="carte"><h3>Windows</h3><p>Windows 10 ou 11, 64 bits. Un dossier à dézipper, sans installation.</p><span class="etat">Bientôt</span></div>
       <div class="carte"><h3>Linux</h3><p>x86_64. Un seul fichier AppImage à lancer.</p><span class="etat">Bientôt</span></div>
     </div>
-    <p class="note">Windows et Linux jouent ensemble dans le même salon.</p>
+    <div class="bas"><p>Windows et Linux jouent ensemble dans le même salon.</p><button class="bouton petit" type="button" id="ouvrir-acces">Accès bêta</button></div>
+    <dialog id="acces" aria-labelledby="titre-acces">
+      <button class="fermer" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <h3 id="titre-acces">Accès bêta</h3>
+      <form><label for="mdp">Mot de passe</label><div><input id="mdp" type="password" autocomplete="off" required><button class="bouton jaune petit">Ouvrir</button></div></form>
+      <div class="fichiers" hidden></div>
+      <progress max="1" value="0" hidden aria-label="Avancement du téléchargement"></progress>
+      <p class="message" role="status"></p>
+    </dialog>
   </div>
 </section>
 </main>

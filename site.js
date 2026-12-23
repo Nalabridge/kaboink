@@ -49,3 +49,52 @@
     o.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const n = onglets[(i + d + onglets.length) % onglets.length]; ouvrir(n); n.focus(); });
   });
 }
+
+// Accès bêta : les builds sont chiffrés en ligne. Le mot de passe les déchiffre ici, dans le navigateur, et ne part nulle part.
+{
+  const d = document.querySelector('#acces');
+  if (d) {
+    const form = d.querySelector('form'), champ = d.querySelector('#mdp'), ok = form.querySelector('button'), choix = d.querySelector('.fichiers'), barre = d.querySelector('progress'), message = d.querySelector('.message');
+    const octets = s => Uint8Array.from(atob(s), x => x.charCodeAt(0)), txt = s => new TextEncoder().encode(s);
+    const dire = (t, erreur) => { message.textContent = t; message.classList.toggle('erreur', !!erreur); };
+    const aide = { w: 'C’est téléchargé. Dézippe tout le dossier, puis lance Kaboink.exe.', l: 'C’est téléchargé. Autorise l’exécution du fichier dans ses propriétés, puis double-clique dessus.' };
+    let liste, cle;
+    const dechiffrer = (o, nom) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: o.subarray(0, 12), additionalData: txt(nom) }, cle, o.subarray(12));
+    document.querySelector('#ouvrir-acces').addEventListener('click', () => { d.showModal(); if (!form.hidden) champ.focus(); });
+    d.querySelector('.fermer').addEventListener('click', () => d.close());
+    d.addEventListener('click', e => { if (e.target === d) { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); } });
+    form.addEventListener('submit', async e => {
+      e.preventDefault(); ok.disabled = true; dire('Vérification…');
+      try {
+        const r = await fetch('acces/liste.json', { cache: 'no-cache' }); if (!r.ok) throw new Error('réseau'); liste = await r.json();
+        const base = await crypto.subtle.importKey('raw', txt(champ.value), 'PBKDF2', false, ['deriveKey']);
+        cle = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: octets(liste.sel), iterations: liste.tours }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      } catch { ok.disabled = false; return dire('Impossible de vérifier. Regarde ta connexion et réessaie.', true); }
+      ok.disabled = false;
+      try { await dechiffrer(octets(liste.test), 'test'); } catch { dire('Mauvais mot de passe.', true); champ.select(); return; }
+      champ.value = ''; form.hidden = true; dire('Version ' + liste.version);
+      choix.replaceChildren(...liste.fichiers.map(f => {
+        const b = document.createElement('button'), s = document.createElement('span'); b.type = 'button'; b.className = 'bouton jaune'; b.append(f.id === 'w' ? 'Windows' : 'Linux', s);
+        s.textContent = Math.floor(f.taille / 1048576 + .5) + ' Mo'; b.addEventListener('click', () => telecharger(f)); return b;
+      }));
+      choix.hidden = false; choix.firstElementChild.focus();
+    });
+    const telecharger = async f => {
+      const boutons = [...choix.children], recu = new Array(f.n).fill(0), bouts = new Array(f.n); let suivant = 0;
+      for (const b of boutons) b.disabled = true; barre.hidden = false; barre.value = 0;
+      const avance = () => { const p = Math.min(1, recu.reduce((a, b) => a + b, 0) / f.taille); barre.value = p; dire('Téléchargement : ' + Math.floor(p * 100) + ' %'); };
+      const prendre = async i => {
+        const r = await fetch(`acces/${f.base}${i}.bin`); if (!r.ok) throw new Error(r.status);
+        const l = r.body.getReader(), m = []; recu[i] = 0;
+        for (;;) { const { done, value } = await l.read(); if (done) break; m.push(value); recu[i] += value.length; avance(); }
+        bouts[i] = new Blob([await dechiffrer(new Uint8Array(await new Blob(m).arrayBuffer()), `${f.nom}|${i}|${f.n}`)]);
+      };
+      const file = async () => { while (suivant < f.n) { const i = suivant++; for (let essai = 1; ; essai++) { try { await prendre(i); break; } catch (e) { if (essai === 3) throw e; await new Promise(r => setTimeout(r, 1500 * essai)); } } } };
+      try {
+        avance(); await Promise.all([file(), file(), file()]);
+        const a = document.createElement('a'), u = URL.createObjectURL(new Blob(bouts, { type: 'application/octet-stream' })); a.href = u; a.download = f.nom; a.click(); setTimeout(() => URL.revokeObjectURL(u), 120000); dire(aide[f.id]);
+      } catch { suivant = f.n; dire('Le téléchargement a échoué. Regarde ta connexion et réessaie.', true); }
+      barre.hidden = true; for (const b of boutons) b.disabled = false;
+    };
+  }
+}
